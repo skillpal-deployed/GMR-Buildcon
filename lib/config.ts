@@ -16,6 +16,12 @@ export const site = {
 // Stable slug of the flagship project — used for DB-free deep links (footer, etc.).
 export const PRIMARY_PROJECT_SLUG = "redwood-utopia";
 
+// Public site address, used for the sitemap, robots.txt and metadata.
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://gmrbuildcon.com").replace(
+  /\/$/,
+  ""
+);
+
 // Google Tag Manager container (loaded on public pages only, not /admin).
 export const GTM_ID = "GTM-K6PX7VGP";
 

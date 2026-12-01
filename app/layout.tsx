@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Inter } from "next/font/google";
 import "./globals.css";
-import { site } from "@/lib/config";
+import { site, SITE_URL } from "@/lib/config";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -18,7 +18,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "GMR Buildcon — Trust, Quality & Innovation in Real Estate",
     template: "%s — GMR Buildcon",
