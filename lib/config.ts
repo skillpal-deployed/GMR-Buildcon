@@ -16,6 +16,9 @@ export const site = {
 // Stable slug of the flagship project — used for DB-free deep links (footer, etc.).
 export const PRIMARY_PROJECT_SLUG = "redwood-utopia";
 
+// Google Tag Manager container (loaded on public pages only, not /admin).
+export const GTM_ID = "GTM-K6PX7VGP";
+
 export const primaryNav = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
