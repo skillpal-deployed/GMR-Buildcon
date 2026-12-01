@@ -5,7 +5,7 @@
   "type": "module",
   "description": "GMR Buildcon — Next.js + Express + PostgreSQL port of the WordPress theme",
   "scripts": {
-    "dev": "concurrently -n next,api -c cyan,magenta \"next dev\" \"npm run dev:api\"",
+    "dev": "next dev",
     "dev:web": "next dev",
     "dev:api": "tsx watch server/standalone.ts",
     "build": "prisma generate && next build",

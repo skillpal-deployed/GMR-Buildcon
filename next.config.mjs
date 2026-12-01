@@ -2,16 +2,15 @@
 const nextConfig = {
   reactStrictMode: true,
 
-  // Where /api/* is proxied:
-  //  • local dev            -> http://localhost:4000 (standalone Express)
-  //  • split deploy         -> API_ORIGIN (Express on Render/Railway/etc.)
-  //  • all-in-one on Vercel -> no proxy; vercel.json routes /api to the function
+  // /api/* is served by the Next.js route handler (app/api/[...path]) by default.
+  // Only for a split deploy — Express hosted separately (Render/Railway/etc.) —
+  // set API_ORIGIN and /api/* is proxied there instead.
   async rewrites() {
-    const origin =
-      process.env.API_ORIGIN ||
-      (process.env.NODE_ENV === "development" ? "http://localhost:4000" : "");
+    const origin = process.env.API_ORIGIN;
     if (!origin) return [];
-    return [{ source: "/api/:path*", destination: `${origin}/api/:path*` }];
+    return {
+      beforeFiles: [{ source: "/api/:path*", destination: `${origin}/api/:path*` }],
+    };
   },
 
   images: {

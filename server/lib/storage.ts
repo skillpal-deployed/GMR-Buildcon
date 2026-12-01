@@ -1,37 +1,35 @@
-import multer from "multer";
 import path from "node:path";
-import fs from "node:fs";
+import fs from "node:fs/promises";
 
 // Local-disk uploads (standalone / Node hosts). Files land in /public/uploads
-// and are served by Next at /uploads/<name>. On read-only serverless hosts
-// (e.g. Vercel) use a cloud store instead — see README "Image uploads".
+// and are served at /uploads/<name>. Serverless hosts (e.g. Vercel) have a
+// read-only filesystem, so there the editor should paste image URLs instead.
 const UPLOAD_DIR = path.join(process.cwd(), "public", "uploads");
+const MAX_BYTES = 8 * 1024 * 1024;
 
-export function ensureUploadDir() {
-  fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+export type UploadFile = { name: string; type: string; data: Buffer };
+
+export class UploadError extends Error {}
+
+export async function saveUpload(file: UploadFile): Promise<string> {
+  if (!/^image\//.test(file.type)) throw new UploadError("Only image files can be uploaded.");
+  if (file.data.length > MAX_BYTES) throw new UploadError("Image is too large (max 8MB).");
+
+  const ext = path.extname(file.name).toLowerCase();
+  const base = path
+    .basename(file.name, ext)
+    .replace(/[^a-z0-9]+/gi, "-")
+    .toLowerCase()
+    .slice(0, 40);
+  const name = `${base || "image"}-${Math.random().toString(36).slice(2, 8)}${ext}`;
+
+  try {
+    await fs.mkdir(UPLOAD_DIR, { recursive: true });
+    await fs.writeFile(path.join(UPLOAD_DIR, name), file.data);
+  } catch {
+    throw new UploadError(
+      "Image uploads aren't available on this host — paste an image URL instead."
+    );
+  }
+  return `/uploads/${name}`;
 }
-
-const storage = multer.diskStorage({
-  destination: (_req, _file, cb) => {
-    ensureUploadDir();
-    cb(null, UPLOAD_DIR);
-  },
-  filename: (_req, file, cb) => {
-    const ext = path.extname(file.originalname).toLowerCase();
-    const base = path
-      .basename(file.originalname, ext)
-      .replace(/[^a-z0-9]+/gi, "-")
-      .toLowerCase()
-      .slice(0, 40);
-    const rand = Math.random().toString(36).slice(2, 8);
-    cb(null, `${base || "image"}-${rand}${ext}`);
-  },
-});
-
-export const upload = multer({
-  storage,
-  limits: { fileSize: 8 * 1024 * 1024 },
-  fileFilter: (_req, file, cb) => {
-    cb(null, /^image\//.test(file.mimetype));
-  },
-});

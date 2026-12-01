@@ -1,34 +1,55 @@
-import express from "express";
+import express, { type Response } from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
-import publicRoutes from "./routes/public";
-import adminRoutes from "./routes/admin";
+import multer from "multer";
+import { handleApi, type ApiResponse } from "./api";
+import { AUTH_COOKIE, cookieOptions } from "./lib/auth";
+
+// Standalone Express server (local / Node hosts). It serves the same API as the
+// Next.js route handler by adapting requests to the shared handler in ./api.
+const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 8 * 1024 * 1024 } });
+
+function send(res: Response, result: ApiResponse) {
+  if (result.setSession) res.cookie(AUTH_COOKIE, result.setSession, cookieOptions);
+  if (result.clearSession) res.clearCookie(AUTH_COOKIE, { path: "/" });
+  res.status(result.status).json(result.body);
+}
 
 export function createApp() {
   const app = express();
 
-  // Parse JSON bodies — but skip if the platform already parsed them
-  // (Vercel's serverless runtime pre-fills req.body; re-reading the consumed
-  // stream would otherwise blank it out and break POST endpoints).
-  const jsonParser = express.json({ limit: "2mb" });
-  app.use((req, res, next) => {
-    if (req.body !== undefined && req.body !== null) return next();
-    jsonParser(req, res, next);
-  });
+  app.use(express.json({ limit: "2mb" }));
   app.use(cookieParser());
-  // Same-origin in production; reflect origin + allow cookies for local dev proxy.
+  // Reflect origin + allow cookies so a separately hosted frontend can call it.
   app.use(cors({ origin: true, credentials: true }));
 
-  app.get("/api/health", (_req, res) => {
-    res.json({ ok: true, service: "gmr-api" });
+  app.post("/api/admin/upload", upload.single("file"), async (req, res) => {
+    const f = req.file;
+    const result = await handleApi({
+      method: "POST",
+      path: ["admin", "upload"],
+      query: new URLSearchParams(),
+      body: {},
+      token: req.cookies?.[AUTH_COOKIE],
+      file: f ? { name: f.originalname, type: f.mimetype, data: f.buffer } : null,
+    });
+    send(res, result);
   });
 
-  app.use("/api/admin", adminRoutes);
-  app.use("/api", publicRoutes);
-
-  // JSON 404 for any unmatched API route.
-  app.use("/api", (_req, res) => {
-    res.status(404).json({ ok: false, error: "Not found" });
+  app.all("/api/*", async (req, res) => {
+    const path = req.path
+      .replace(/^\/api\/?/, "")
+      .split("/")
+      .filter(Boolean)
+      .map(decodeURIComponent);
+    const result = await handleApi({
+      method: req.method,
+      path,
+      query: new URLSearchParams(req.query as Record<string, string>),
+      body: req.body,
+      token: req.cookies?.[AUTH_COOKIE],
+    });
+    send(res, result);
   });
 
   return app;
