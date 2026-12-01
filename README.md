@@ -75,7 +75,7 @@ Copy `.env.example` → `.env` and fill in:
   Icons are auto-selected from your text, exactly like the original theme.
 - **Blog posts** — title, slug, excerpt, HTML content, featured image, author, publish date, draft/published.
 - **Enquiries** — every contact-form submission.
-- **Images** — click *Upload* (saved to `public/uploads` on local/Node hosts) or paste a URL.
+- **Images** — click *Upload* (resized to WebP in the browser, stored in Supabase Storage) or paste a URL.
 
 ---
 
@@ -134,8 +134,8 @@ You can ship this two ways — the code supports both.
    DATABASE_URL="<prod-connection-string>" npm run db:deploy   # (or db:push)
    DATABASE_URL="<prod-connection-string>" npm run db:seed
    ```
-6. **Images:** Vercel's filesystem is read-only, so *Upload* won't persist there — paste image
-   URLs in the admin, or add a cloud adapter (see *Image uploads* below).
+6. **Images:** add `SUPABASE_SERVICE_ROLE_KEY` so *Upload* stores files in Supabase Storage
+   (see *Image uploads* below).
 
 ### Option B — Next.js on Vercel + Express on a Node host
 
@@ -152,9 +152,11 @@ Both halves share the same database and `JWT_SECRET`, so admin sessions validate
 
 ## Image uploads
 
-- **Local / Node hosts:** files are written to `public/uploads` and served at `/uploads/...`.
-- **Serverless (Vercel):** the filesystem is read-only. Either paste image URLs in the admin, or
-  add a cloud-storage adapter (Vercel Blob, S3, or Cloudinary) in `server/lib/storage.ts`.
+- **Supabase Storage (production):** set `SUPABASE_SERVICE_ROLE_KEY`. Files go to the public
+  bucket `uploads` (auto-created) under `YYYY/MM/`, and the public URL is saved. The project URL
+  is derived from `DATABASE_URL` (override with `SUPABASE_URL`).
+- **Local / Node hosts without the key:** files are written to `public/uploads`.
+- The admin resizes photos to max 2000px WebP before upload (keeps them under Vercel's 4.5MB limit).
 
 ---
 

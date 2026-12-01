@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { uploadImage } from "@/lib/upload-image";
 
 export default function ImageInput({
   label,
@@ -23,14 +24,9 @@ export default function ImageInput({
     setUploading(true);
     setErr("");
     try {
-      const fd = new FormData();
-      fd.append("file", file);
-      const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
-      const json = (await res.json().catch(() => ({}))) as { ok?: boolean; url?: string; error?: string };
-      if (res.ok && json.ok && json.url) onChange(json.url);
-      else setErr(json.error || "Upload failed");
-    } catch {
-      setErr("Upload failed");
+      onChange(await uploadImage(file));
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : "Upload failed");
     } finally {
       setUploading(false);
     }
