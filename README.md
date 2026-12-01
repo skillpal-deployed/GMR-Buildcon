@@ -179,3 +179,4 @@ Both halves share the same database and `JWT_SECRET`, so admin sessions validate
 - Design and content match the original site 1:1. `app/globals.css` is the theme's original stylesheet.
 - The previous WordPress theme and static mirrors remain under `GMR Website/` for reference and are
   **not** part of the build.
+
