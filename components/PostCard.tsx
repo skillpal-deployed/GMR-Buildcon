@@ -13,7 +13,7 @@ export default function PostCard({ post, delay = 1 }: { post: Post; delay?: numb
       <Link className="post-card__media" href={href} tabIndex={-1} aria-hidden="true">
         {hasImage(post.featuredImage) ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={post.featuredImage as string} alt={post.title} />
+          <img src={post.featuredImage as string} alt={post.featuredImageAlt || post.title} loading="lazy" />
         ) : (
           <span className="ph">GMR Buildcon</span>
         )}

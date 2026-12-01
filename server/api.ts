@@ -256,8 +256,14 @@ function toPostData(d: PostInput, slug: string) {
     excerpt: d.excerpt || null,
     content: d.content,
     featuredImage: d.featuredImage || null,
+    featuredImageAlt: d.featuredImageAlt || null,
     author: d.author || "GMR Buildcon",
     status: d.status || "published",
+    seoTitle: d.seoTitle || null,
+    metaDescription: d.metaDescription || null,
+    focusKeyword: d.focusKeyword || null,
+    canonicalUrl: d.canonicalUrl || null,
+    noindex: !!d.noindex,
   };
 }
 

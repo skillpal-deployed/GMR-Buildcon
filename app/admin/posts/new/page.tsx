@@ -7,8 +7,8 @@ export default async function NewPostPage() {
   await requireSession();
   return (
     <>
-      <h1 className="a-h1">New blog post</h1>
-      <p className="a-sub">Publish an article to the blog.</p>
+      <h1 className="a-h1">Add new post</h1>
+      <p className="a-sub">Write in the editor, then use the SEO box below it to get the score green.</p>
       <PostForm />
     </>
   );

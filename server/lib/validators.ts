@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { htmlToText } from "../../lib/seo";
 
 export const contactSchema = z.object({
   name: z.string().trim().min(1, "Name is required"),
@@ -53,11 +54,25 @@ export const postSchema = z.object({
   title: z.string().trim().min(1, "Title is required"),
   slug: z.string().trim().optional(),
   excerpt: z.string().optional().default(""),
-  content: z.string().min(1, "Content is required"),
-  featuredImage: z.string().optional().default(""),
+  content: z
+    .string()
+    .refine((v) => htmlToText(v).length > 0 || /<img\b/i.test(v), "Content is required"),
+  featuredImage: z.string().trim().optional().default(""),
+  featuredImageAlt: z.string().trim().max(200, "Alt text is too long").optional().default(""),
   author: z.string().optional().default("GMR Buildcon"),
   status: z.enum(["published", "draft"]).optional().default("published"),
   publishedAt: z.string().optional(),
+  // SEO
+  seoTitle: z.string().trim().max(150, "SEO title is too long").optional().default(""),
+  metaDescription: z.string().trim().max(400, "Meta description is too long").optional().default(""),
+  focusKeyword: z.string().trim().max(100, "Focus keyphrase is too long").optional().default(""),
+  canonicalUrl: z
+    .string()
+    .trim()
+    .optional()
+    .default("")
+    .refine((v) => !v || /^https?:\/\/\S+$/i.test(v), "Canonical URL must start with http:// or https://"),
+  noindex: z.boolean().optional().default(false),
 });
 
 export type ProjectInput = z.infer<typeof projectSchema>;

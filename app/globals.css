@@ -754,7 +754,9 @@ strong { color: var(--ink); font-weight: 600; }
 .entry-content h3 { font-size: 1.45rem; margin-top: 2rem; }
 .entry-content a { color: var(--forest); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
 .entry-content a:hover { color: var(--gold); }
-.entry-content img { border-radius: var(--radius-lg); margin-block: 1.5rem; }
+.entry-content h4 { font-size: 1.2rem; margin-top: 1.75rem; }
+.entry-content img { border-radius: var(--radius-lg); margin-block: 1.5rem; max-width: 100%; height: auto; }
+.entry-content hr { border: 0; border-top: 1px solid var(--line); margin-block: 2.5rem; }
 .entry-content blockquote {
   border-left: 3px solid var(--gold);
   padding: .5rem 0 .5rem 1.5rem;

@@ -66,6 +66,14 @@ model Post {
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
+  // SEO (Yoast-style)
+  seoTitle         String? // <title>; falls back to title
+  metaDescription  String? // meta description; falls back to excerpt
+  focusKeyword     String? // used by the admin SEO analysis
+  featuredImageAlt String?
+  canonicalUrl     String? // falls back to the post's own URL
+  noindex          Boolean @default(false) // hide from search engines + sitemap
+
   @@index([status, publishedAt])
 }
 
