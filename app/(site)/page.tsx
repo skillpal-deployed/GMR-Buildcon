@@ -48,7 +48,6 @@ const tickerWords = [
   "2 & 3 BHK Residences",
   "Jagatpura, Jaipur",
   "48 Exclusive Units",
-  "Low-Rise Living",
   "Landscaped Greens",
 ];
 
@@ -101,7 +100,7 @@ export default async function HomePage() {
                 src={`${IMG}hero-render.webp`}
                 srcSet={`${IMG}hero-render-960.webp 960w, ${IMG}hero-render.webp 1916w`}
                 sizes="100vw"
-                alt="Redwood Utopia — low-rise residential development in Jagatpura, Jaipur"
+                alt="Redwood Utopia — residential development in Jagatpura, Jaipur"
                 width={1916}
                 height={739}
                 fetchPriority="high"
@@ -142,10 +141,6 @@ export default async function HomePage() {
             <div className="hero__stat">
               <div className="num">2 &amp; 3</div>
               <div className="label">BHK Apartments</div>
-            </div>
-            <div className="hero__stat">
-              <div className="num">Low-Rise</div>
-              <div className="label">Private Living</div>
             </div>
           </div>
         </div>
@@ -251,7 +246,7 @@ export default async function HomePage() {
             {rera ? <ReraBadge rera={rera} /> : null}
           </div>
 
-          <div className="grid spec-grid">
+          <div className="grid spec-grid spec-grid--3">
             <div className="spec-item reveal" data-delay="1">
               <div className="icon">
                 <Icon name="building" size={32} />
@@ -267,13 +262,6 @@ export default async function HomePage() {
               <div className="key">Configuration</div>
             </div>
             <div className="spec-item reveal" data-delay="3">
-              <div className="icon">
-                <Icon name="layers" size={32} />
-              </div>
-              <div className="val">Low-Rise</div>
-              <div className="key">Apartments / Flats</div>
-            </div>
-            <div className="spec-item reveal" data-delay="4">
               <div className="icon">
                 <Icon name="car" size={32} />
               </div>

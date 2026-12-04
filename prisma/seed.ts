@@ -46,7 +46,7 @@ async function seedRedwood() {
     slug: "redwood-utopia",
     title: "Redwood Utopia",
     status: ProjectStatus.ONGOING,
-    excerpt: "A thoughtfully planned 2 & 3 BHK low-rise development in Jagatpura, Jaipur.",
+    excerpt: "A thoughtfully planned 2 & 3 BHK development in Jagatpura, Jaipur.",
     content:
       "Spread across approximately 0.29 acres, Redwood Utopia is a low-density project with just 48 exclusive units — ensuring a more private and peaceful living experience. The development features well-designed 2 & 3 BHK apartments, with smart layouts that maximize space, ventilation, and natural light.",
     location: "Jagatpura, Jaipur",

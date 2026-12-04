@@ -1586,3 +1586,7 @@ strong { color: var(--ink); font-weight: 600; }
   .yt-card[aria-hidden="true"] { display: none; }
   .hero__showcase { --p: 0 !important; --q: .5 !important; }
 }
+
+/* Homepage spec row: three cards */
+.spec-grid.spec-grid--3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 560px) { .spec-grid.spec-grid--3 { grid-template-columns: 1fr; } }
