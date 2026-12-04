@@ -26,6 +26,7 @@ model Project {
   content           String? // overview body (was post_content)
   location          String?
   tagline           String?
+  rera              String? // RERA registration number, e.g. RAJ/P/2025/3820
   units             String?
   config            String?
   ptype             String?

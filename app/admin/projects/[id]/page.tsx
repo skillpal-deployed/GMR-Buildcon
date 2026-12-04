@@ -18,6 +18,7 @@ export default async function EditProjectPage({ params }: { params: Promise<{ id
     status: project.status,
     location: project.location || "",
     tagline: project.tagline || "",
+    rera: project.rera || "",
     units: project.units || "",
     config: project.config || "",
     ptype: project.ptype || "",

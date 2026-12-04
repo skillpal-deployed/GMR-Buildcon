@@ -62,6 +62,15 @@ export default async function ProjectPage({ params }: Params) {
             </nav>
             <h1>{project.title}</h1>
             {project.tagline ? <p>{project.tagline}</p> : null}
+            {project.rera ? (
+              <p className="rera-badge">
+                <Icon name="shield" size={16} /> RERA No. <strong>{project.rera}</strong>
+                <span className="rera-badge__sep">·</span>
+                <a href="https://rera.rajasthan.gov.in/" target="_blank" rel="noopener noreferrer">
+                  rera.rajasthan.gov.in
+                </a>
+              </p>
+            ) : null}
           </div>
         </div>
       </section>
@@ -335,6 +344,26 @@ export default async function ProjectPage({ params }: Params) {
               ) : null}
             </div>
           </div>
+
+          <aside className="project-disclaimer" aria-label="Disclaimer">
+            <Icon name="info" size={18} />
+            <p>
+              <strong>Disclaimer:</strong> The information, images, floor plans and specifications on
+              this page are for general informational purposes only and do not constitute an offer or
+              contract. Details may vary and are subject to change without notice. Please verify all
+              project details
+              {project.rera ? (
+                <>
+                  , including RERA registration <strong>{project.rera}</strong>,
+                </>
+              ) : null}{" "}
+              on the official Rajasthan RERA website{" "}
+              <a href="https://rera.rajasthan.gov.in/" target="_blank" rel="noopener noreferrer">
+                rera.rajasthan.gov.in
+              </a>{" "}
+              before making any decision.
+            </p>
+          </aside>
         </div>
       </section>
     </article>

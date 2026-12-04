@@ -187,6 +187,7 @@ function toProjectData(d: ProjectInput, slug: string) {
     content: d.content || null,
     location: d.location || null,
     tagline: d.tagline || null,
+    rera: d.rera || null,
     units: d.units || null,
     config: d.config || null,
     ptype: d.ptype || null,

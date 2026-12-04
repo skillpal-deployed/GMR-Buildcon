@@ -35,6 +35,7 @@ export default function ProjectCard({
           </span>
         ) : null}
         <h3 className="project-card__title">{project.title}</h3>
+        {project.rera ? <span className="project-card__rera">RERA No. {project.rera}</span> : null}
         <div className="project-card__meta">
           {project.units ? (
             <span>

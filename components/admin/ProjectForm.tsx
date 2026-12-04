@@ -13,6 +13,7 @@ export type ProjectFormValues = {
   status: "COMPLETED" | "ONGOING" | "UPCOMING";
   location: string;
   tagline: string;
+  rera: string;
   units: string;
   config: string;
   ptype: string;
@@ -43,6 +44,7 @@ const EMPTY: ProjectFormValues = {
   status: "UPCOMING",
   location: "",
   tagline: "",
+  rera: "",
   units: "",
   config: "",
   ptype: "",
@@ -140,6 +142,12 @@ export default function ProjectForm({
           <label htmlFor="menuOrder">Display order</label>
           <input id="menuOrder" type="number" value={String(v.menuOrder)} onChange={(e) => set("menuOrder", Number(e.target.value) || 0)} />
         </div>
+      </div>
+      <div className="a-field">
+        <label htmlFor="rera">
+          RERA number<span className="hint"> — shown on the project page and card, e.g. RAJ/P/2025/3820</span>
+        </label>
+        <input id="rera" type="text" value={v.rera} onChange={(e) => set("rera", e.target.value)} placeholder="RAJ/P/2025/…" />
       </div>
       <div className="a-field">
         <label htmlFor="tagline">Hero tagline</label>

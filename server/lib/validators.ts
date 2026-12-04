@@ -28,6 +28,7 @@ export const projectSchema = z.object({
   content: z.string().optional().default(""),
   location: z.string().optional().default(""),
   tagline: z.string().optional().default(""),
+  rera: z.string().trim().max(60, "RERA number is too long").optional().default(""),
   units: z.string().optional().default(""),
   config: z.string().optional().default(""),
   ptype: z.string().optional().default(""),
