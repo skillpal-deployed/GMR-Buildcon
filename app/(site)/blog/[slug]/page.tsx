@@ -105,7 +105,7 @@ export default async function PostPage({ params }: Params) {
     <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(post) }} />
       {post.status !== "published" && (
-        <div style={{ position: "fixed", left: 0, right: 0, bottom: "var(--callbar-h, 0px)", zIndex: 1000, background: "#f6e9cf", color: "#8a5a12", textAlign: "center", padding: ".6rem", fontWeight: 600, boxShadow: "0 -2px 10px rgba(0,0,0,.1)" }}>
+        <div style={{ position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 1000, background: "#f6e9cf", color: "#8a5a12", textAlign: "center", padding: ".6rem", fontWeight: 600, boxShadow: "0 -2px 10px rgba(0,0,0,.1)" }}>
           Draft preview — only admins can see this page.
         </div>
       )}
