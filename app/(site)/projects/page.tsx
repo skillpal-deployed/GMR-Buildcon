@@ -74,7 +74,7 @@ export default async function ProjectsPage() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               className="cta-banner__bg"
-              src="/assets/images/hero-render.png"
+              src="/assets/images/hero-render.webp"
               alt=""
               aria-hidden="true"
               loading="lazy"

@@ -7,6 +7,10 @@ export const site = {
   phoneLink: "+919660637969",
   email: "info@gmrbuildcon.com",
   address: "Jagatpura, Jaipur",
+  instagram: "https://www.instagram.com/gmr_buildcon_1/",
+  instagramHandle: "gmr_buildcon_1",
+  youtube: "https://www.youtube.com/@gmrbuildcon",
+  youtubeHandle: "gmrbuildcon",
   brochure:
     "https://drive.google.com/uc?export=download&id=1mvYolF4qDwva3NdZXIPZkH1SuMPEc9Bx",
   about:

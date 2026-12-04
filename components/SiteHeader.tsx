@@ -1,61 +1,115 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Icon from "./Icon";
-import { site, primaryNav } from "@/lib/config";
+import { site, primaryNav, PRIMARY_PROJECT_SLUG } from "@/lib/config";
+
+const PROJECT_URL = `/projects/${PRIMARY_PROJECT_SLUG}`;
+
+// Text that rolls up to a copy of itself on hover.
+function Roll({ text }: { text: string }) {
+  return (
+    <span className="roll" data-text={text}>
+      <span>{text}</span>
+    </span>
+  );
+}
 
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const pathname = usePathname();
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const firstLinkRef = useRef<HTMLAnchorElement>(null);
 
-  // Sticky header background on scroll.
+  // Frosted bar once scrolled; slides away on scroll down, back on scroll up.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
+    let lastY = window.scrollY;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      if (Math.abs(y - lastY) > 6) {
+        setHidden(y > lastY && y > 220);
+        lastY = y;
+      }
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close the mobile menu on route change.
+  // Close the menu on navigation.
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
 
-  // Lock body scroll while the mobile menu is open.
+  // While open: lock page scroll, move focus into the menu, close on Escape.
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const t = setTimeout(() => firstLinkRef.current?.focus({ preventScroll: true }), 450);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = prev;
+      clearTimeout(t);
+      document.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
-  // Close on Escape or when resizing up to desktop.
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    const onResize = () => {
-      if (window.innerWidth > 860) setOpen(false);
-    };
-    document.addEventListener("keydown", onKey);
-    window.addEventListener("resize", onResize);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      window.removeEventListener("resize", onResize);
-    };
-  }, []);
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+  const cls =
+    "site-header" +
+    (scrolled ? " is-scrolled" : "") +
+    (hidden && !open ? " is-hidden" : "") +
+    (open ? " menu-open" : "");
 
   return (
     <>
-      <header className={"site-header" + (scrolled ? " scrolled" : "")} id="site-header">
+      <header className={cls} id="site-header">
         <div className="container container--wide">
-          <div className="site-header__inner">
+          <div className="site-header__bar">
+            <div className="hdr-group hdr-group--left">
+              <button
+                ref={toggleRef}
+                type="button"
+                className="hpill hpill--solid hdr-menu"
+                aria-expanded={open}
+                aria-controls="site-menu"
+                onClick={() => setOpen((v) => !v)}
+              >
+                <span className="hdr-burger" aria-hidden="true">
+                  <i />
+                  <i />
+                </span>
+                <Roll text={open ? "Close" : "Menu"} />
+              </button>
+              <Link className="hpill hdr-wide" href={PROJECT_URL}>
+                <Roll text="Redwood Utopia" />
+              </Link>
+              <Link className="hpill hdr-wide" href="/contact">
+                <Roll text="Site visit" />
+              </Link>
+            </div>
+
             <Link className="brand" href="/" aria-label={`${site.name} — Home`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -68,62 +122,108 @@ export default function SiteHeader() {
               />
             </Link>
 
-            <nav
-              className={"primary-nav" + (open ? " is-open" : "")}
-              id="primary-nav"
-              aria-label="Primary"
-            >
-              <ul id="primary-menu" className="menu">
-                {primaryNav.map((item) => {
-                  const active = isActive(item.href);
-                  return (
-                    <li key={item.href} className={active ? "current-menu-item" : undefined}>
-                      <Link href={item.href} aria-current={active ? "page" : undefined}>
-                        {item.label}
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </nav>
-
-            <div className="header-actions">
-              <a className="header-phone" href={`tel:${site.phoneLink}`}>
-                <Icon name="phone" size={18} />
-                <span>{site.phone}</span>
+            <div className="hdr-group hdr-group--right">
+              <a
+                className="hcircle hdr-wide"
+                href={site.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GMR Buildcon on Instagram"
+                title="Instagram"
+              >
+                <Icon name="instagram" size={18} />
               </a>
               <a
-                className="btn btn--gold header-cta"
+                className="hcircle hdr-mid"
                 href={site.brochure}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Download brochure"
+                title="Download brochure"
               >
-                Brochure <Icon name="download" size={16} />
+                <Icon name="download" size={18} />
               </a>
-              <button
-                className={"nav-toggle" + (open ? " is-active" : "")}
-                id="nav-toggle"
-                aria-label="Toggle menu"
-                aria-expanded={open}
-                aria-controls="primary-nav"
-                onClick={() => setOpen((v) => !v)}
+              <a
+                className="hpill hpill--gold hdr-call"
+                href={`tel:${site.phoneLink}`}
+                aria-label={`Request a call: ${site.phone}`}
               >
-                <span className="label">Menu</span>
-                <span className="bars" aria-hidden="true">
-                  <span></span>
-                  <span></span>
-                  <span></span>
-                </span>
-              </button>
+                <Icon name="phone" size={16} />
+                <Roll text="Request a call" />
+              </a>
             </div>
           </div>
         </div>
       </header>
+
       <div
-        className={"nav-backdrop" + (open ? " is-open" : "")}
-        id="nav-backdrop"
-        onClick={() => setOpen(false)}
-      ></div>
+        className={"menu-overlay" + (open ? " is-open" : "")}
+        id="site-menu"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Site menu"
+        aria-hidden={!open}
+        inert={!open}
+      >
+        <div className="menu-overlay__bg" aria-hidden="true" />
+        <div className="container container--wide menu-overlay__inner">
+          <nav className="menu-overlay__nav" aria-label="Primary">
+            <ol>
+              {primaryNav.map((item, i) => {
+                const active = isActive(item.href);
+                return (
+                  <li key={item.href} style={{ "--i": i } as React.CSSProperties}>
+                    <Link
+                      ref={i === 0 ? firstLinkRef : undefined}
+                      href={item.href}
+                      className={active ? "is-active" : undefined}
+                      aria-current={active ? "page" : undefined}
+                      onClick={() => setOpen(false)}
+                    >
+                      <span className="menu-overlay__num">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="menu-overlay__label">{item.label}</span>
+                      <Icon name="arrow" size={28} className="menu-overlay__arrow" />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ol>
+          </nav>
+
+          <aside className="menu-overlay__aside">
+            <Link className="menu-overlay__media" href={PROJECT_URL} onClick={() => setOpen(false)}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/assets/images/hero-render-960.webp" alt="" loading="lazy" />
+              <span className="menu-overlay__caption">
+                <span>Now selling</span>
+                <strong>Redwood Utopia · Jagatpura</strong>
+              </span>
+            </Link>
+            <div className="menu-overlay__contact">
+              <div>
+                <span className="menu-overlay__k">Sales</span>
+                <a href={`tel:${site.phoneLink}`}>{site.phone}</a>
+              </div>
+              <div>
+                <span className="menu-overlay__k">Email</span>
+                <a href={`mailto:${site.email}`}>{site.email}</a>
+              </div>
+              <div>
+                <span className="menu-overlay__k">Visit</span>
+                <span>{site.address}</span>
+              </div>
+            </div>
+            <div className="menu-overlay__links">
+              <a className="hpill" href={site.instagram} target="_blank" rel="noopener noreferrer">
+                <Icon name="instagram" size={16} /> <Roll text="Instagram" />
+              </a>
+              <a className="hpill" href={site.brochure} target="_blank" rel="noopener noreferrer">
+                <Icon name="download" size={16} /> <Roll text="Brochure" />
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
     </>
   );
 }

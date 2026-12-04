@@ -1,8 +1,12 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import Icon from "@/components/Icon";
 import PostCard from "@/components/PostCard";
 import ReraBadge from "@/components/ReraBadge";
 import ProjectDisclaimer from "@/components/ProjectDisclaimer";
+import InstagramFeed from "@/components/InstagramFeed";
+import YouTubeShorts from "@/components/YouTubeShorts";
+import HeroMotion from "@/components/HeroMotion";
 import { site, PRIMARY_PROJECT_SLUG } from "@/lib/config";
 import { getPrimaryProjectUrl, getRecentPosts, getProjectBySlug } from "@/lib/data";
 
@@ -39,6 +43,15 @@ const homePlaces: [string, string, string][] = [
   ["compass", "65", "Transit Score"],
 ];
 
+const tickerWords = [
+  "Redwood Utopia",
+  "2 & 3 BHK Residences",
+  "Jagatpura, Jaipur",
+  "48 Exclusive Units",
+  "Low-Rise Living",
+  "Landscaped Greens",
+];
+
 export default async function HomePage() {
   const projectUrl = await getPrimaryProjectUrl();
   const recent = await getRecentPosts(3);
@@ -54,9 +67,15 @@ export default async function HomePage() {
             <span className="hero__eyebrow">
               <Icon name="pin" size={16} /> Redwood Utopia &middot; Jagatpura, Jaipur
             </span>
-            <h1>
-              A Symbol of <em>Trust, Quality</em>
-              <br />&amp; Innovation in Real Estate
+            <h1 className="hero__title">
+              <span className="line">
+                <span>
+                  A Symbol of <em>Trust, Quality</em>
+                </span>
+              </span>
+              <span className="line">
+                <span>&amp; Innovation in Real Estate</span>
+              </span>
             </h1>
             <p className="hero__text">
               At the heart of every landmark development is a vision. Our homes are not just
@@ -72,27 +91,41 @@ export default async function HomePage() {
             </div>
             {rera ? <ReraBadge rera={rera} className="hero__rera" /> : null}
           </div>
+        </div>
 
-          <div className="hero__showcase reveal">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={`${IMG}hero-render.png`}
-              alt="Redwood Utopia — low-rise residential development in Jagatpura, Jaipur"
-              width={1916}
-              height={739}
-              fetchPriority="high"
-            />
-            <div className="hero__badge">
-              <span className="icon">
-                <Icon name="building" size={22} />
-              </span>
-              <span>
-                <span className="b-num">48 Exclusive Units</span>
-                <span className="b-txt">Low-density living &middot; 0.29 acres</span>
-              </span>
+        <div className="hero__showcase" data-hero-showcase>
+          <div className="hero__frame">
+            <div className="hero__curtain">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`${IMG}hero-render.webp`}
+                srcSet={`${IMG}hero-render-960.webp 960w, ${IMG}hero-render.webp 1916w`}
+                sizes="100vw"
+                alt="Redwood Utopia — low-rise residential development in Jagatpura, Jaipur"
+                width={1916}
+                height={739}
+                fetchPriority="high"
+              />
+            </div>
+            <div className="hero__shade" aria-hidden="true" />
+            <div className="hero__overlay" aria-hidden="true">
+              <span className="hero__overlay-k">Now selling &middot; Jagatpura, Jaipur</span>
+              <span className="hero__overlay-t">Redwood Utopia</span>
             </div>
           </div>
+          <div className="hero__badge">
+            <span className="icon">
+              <Icon name="building" size={22} />
+            </span>
+            <span>
+              <span className="b-num">48 Exclusive Units</span>
+              <span className="b-txt">Low-density living &middot; 0.29 acres</span>
+            </span>
+          </div>
+        </div>
+        <HeroMotion />
 
+        <div className="container container--wide">
           <div className="hero__stats">
             <div className="hero__stat">
               <div className="num">
@@ -101,7 +134,9 @@ export default async function HomePage() {
               <div className="label">Exclusive Units</div>
             </div>
             <div className="hero__stat">
-              <div className="num">0.29</div>
+              <div className="num">
+                <span data-count="0.29">0.29</span>
+              </div>
               <div className="label">Acres Low-Density</div>
             </div>
             <div className="hero__stat">
@@ -116,11 +151,29 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* ============ TICKER ============ */}
+      <div className="ticker" aria-hidden="true">
+        <div className="ticker__track">
+          {[0, 1].map((copy) => (
+            <div className="ticker__set" key={copy}>
+              {tickerWords.map((w, i) => (
+                <span key={w} className={i % 2 ? "ticker__word ticker__word--outline" : "ticker__word"}>
+                  {w}
+                  <svg className="ticker__star" viewBox="0 0 24 24" width="22" height="22">
+                    <path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="currentColor" />
+                  </svg>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* ============ ABOUT ============ */}
       <section className="section" id="about">
         <div className="container">
           <div className="split">
-            <div className="split__media reveal">
+            <div className="split__media reveal reveal--media">
               <div className="framed">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -248,7 +301,7 @@ export default async function HomePage() {
                 </Link>
               </p>
             </div>
-            <div className="split__media reveal" data-delay="1">
+            <div className="split__media reveal reveal--media" data-delay="1">
               <div className="framed framed--wide">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -352,7 +405,7 @@ export default async function HomePage() {
           <div className="grid gallery reveal">
             <div className="gallery__item wide tall">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`${IMG}hero-render.png`} alt="Redwood Utopia building exterior at golden hour" width={1916} height={739} loading="lazy" />
+              <img src={`${IMG}hero-render.webp`} alt="Redwood Utopia building exterior at golden hour" width={1916} height={739} loading="lazy" />
             </div>
             <div className="gallery__item">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -370,12 +423,22 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* ============ INSTAGRAM ============ */}
+      <Suspense fallback={null}>
+        <InstagramFeed />
+      </Suspense>
+
+      {/* ============ YOUTUBE REELS ============ */}
+      <Suspense fallback={null}>
+        <YouTubeShorts />
+      </Suspense>
+
       {/* ============ CTA ============ */}
       <section className="section section--tight">
         <div className="container">
           <div className="cta-banner reveal">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="cta-banner__bg" src={`${IMG}hero-render.png`} alt="" aria-hidden="true" loading="lazy" />
+            <img className="cta-banner__bg" src={`${IMG}hero-render.webp`} alt="" aria-hidden="true" loading="lazy" />
             <span className="eyebrow">Your new home awaits</span>
             <h2>Ready to experience Redwood Utopia?</h2>
             <p>

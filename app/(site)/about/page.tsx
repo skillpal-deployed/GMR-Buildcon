@@ -97,7 +97,7 @@ export default async function AboutPage() {
         <div className="container">
           <div className="cta-banner reveal">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="cta-banner__bg" src={`${IMG}hero-render.png`} alt="" aria-hidden="true" loading="lazy" />
+            <img className="cta-banner__bg" src={`${IMG}hero-render.webp`} alt="" aria-hidden="true" loading="lazy" />
             <h2>Discover Redwood Utopia</h2>
             <p>
               Our signature residential development in Jagatpura, Jaipur — thoughtfully designed for
