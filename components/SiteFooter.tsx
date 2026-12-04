@@ -10,13 +10,14 @@ export default function SiteFooter() {
         <div className="footer-top">
           <div className="footer-col footer-brand">
             <Link className="brand" href="/">
-              <span className="brand__mark" aria-hidden="true">
-                G
-              </span>
-              <span className="brand__text">
-                <span className="brand__name">GMR Buildcon</span>
-                <span className="brand__tag">Real Estate</span>
-              </span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                className="brand__logo"
+                src="/assets/images/logo.png"
+                alt="GMR Buildcon — Where Everything Begins"
+                width={258}
+                height={145}
+              />
             </Link>
             <p className="footer-about">{site.about}</p>
           </div>

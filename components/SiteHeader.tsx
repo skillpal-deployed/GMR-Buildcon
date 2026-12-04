@@ -57,13 +57,15 @@ export default function SiteHeader() {
         <div className="container container--wide">
           <div className="site-header__inner">
             <Link className="brand" href="/" aria-label={`${site.name} — Home`}>
-              <span className="brand__mark" aria-hidden="true">
-                G
-              </span>
-              <span className="brand__text">
-                <span className="brand__name">GMR Buildcon</span>
-                <span className="brand__tag">Real Estate</span>
-              </span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                className="brand__logo"
+                src="/assets/images/logo.png"
+                alt="GMR Buildcon — Where Everything Begins"
+                width={258}
+                height={145}
+                fetchPriority="high"
+              />
             </Link>
 
             <nav

@@ -250,12 +250,12 @@ strong { color: var(--ink); font-weight: 600; }
 /* Brand logo image (replaces the mark+text combo) */
 .brand__logo {
   display: block;
-  height: 50px;
+  height: 76px;
   width: auto;
   flex: none;
 }
 /* Footer keeps the same logo at a comfortable size */
-.footer-brand .brand__logo { height: 60px; }
+.footer-brand .brand__logo { height: 110px; }
 
 /* Primary nav — sentence case, friendly */
 .primary-nav ul { display: flex; align-items: center; gap: 2.1rem; }
@@ -845,6 +845,7 @@ strong { color: var(--ink); font-weight: 600; }
   .loc-grid { grid-template-columns: repeat(2, 1fr); }
   .post-grid { grid-template-columns: repeat(2, 1fr); }
   .footer-top { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
   .gallery { grid-template-columns: repeat(2, 1fr); }
   .gallery__item.wide { grid-column: span 2; }
 }
@@ -938,8 +939,8 @@ strong { color: var(--ink); font-weight: 600; }
   .header-phone { padding: .45rem .75rem; font-size: .85rem; }
 
   /* Tighter brand on small phones */
-  .brand__logo { height: 40px; }
-  .footer-brand .brand__logo { height: 52px; }
+  .brand__logo { height: 58px; }
+  .footer-brand .brand__logo { height: 96px; }
 
   /* Hero eyebrow: stop the flanking rules from wrapping the long location text */
   .hero__eyebrow { font-size: .68rem; gap: .5rem; letter-spacing: .15em; flex-wrap: nowrap; }
@@ -957,7 +958,7 @@ strong { color: var(--ink); font-weight: 600; }
   .header-cta svg { display: inline-block; font-size: 16px; width: 16px; height: 16px; }
   .primary-nav ul { gap: .8rem; }
   .primary-nav a { font-size: .88rem; }
-  .brand__logo { height: 36px; }
+  .brand__logo { height: 50px; }
 }
 
 /* WordPress core alignment helpers */
