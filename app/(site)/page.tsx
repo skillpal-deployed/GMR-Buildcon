@@ -1,8 +1,10 @@
 import Link from "next/link";
 import Icon from "@/components/Icon";
 import PostCard from "@/components/PostCard";
-import { site } from "@/lib/config";
-import { getPrimaryProjectUrl, getRecentPosts } from "@/lib/data";
+import ReraBadge from "@/components/ReraBadge";
+import ProjectDisclaimer from "@/components/ProjectDisclaimer";
+import { site, PRIMARY_PROJECT_SLUG } from "@/lib/config";
+import { getPrimaryProjectUrl, getRecentPosts, getProjectBySlug } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
 
@@ -40,6 +42,7 @@ const homePlaces: [string, string, string][] = [
 export default async function HomePage() {
   const projectUrl = await getPrimaryProjectUrl();
   const recent = await getRecentPosts(3);
+  const rera = (await getProjectBySlug(PRIMARY_PROJECT_SLUG).catch(() => null))?.rera || null;
 
   return (
     <>
@@ -67,6 +70,7 @@ export default async function HomePage() {
                 Schedule a Tour
               </Link>
             </div>
+            {rera ? <ReraBadge rera={rera} className="hero__rera" /> : null}
           </div>
 
           <div className="hero__showcase reveal">
@@ -191,6 +195,7 @@ export default async function HomePage() {
               A thoughtfully planned residential development offering the perfect balance of comfort,
               connectivity, and practicality — an ideal choice for both homeowners and investors.
             </p>
+            {rera ? <ReraBadge rera={rera} /> : null}
           </div>
 
           <div className="grid spec-grid">
@@ -391,6 +396,7 @@ export default async function HomePage() {
               </a>
             </div>
           </div>
+          <ProjectDisclaimer rera={rera} />
         </div>
       </section>
 

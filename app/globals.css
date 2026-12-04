@@ -450,10 +450,12 @@ strong { color: var(--ink); font-weight: 600; }
 .page-hero__inner { position: relative; z-index: 1; max-width: 760px; }
 .page-hero h1 { color: var(--ink); font-size: clamp(2.3rem, 5vw, 3.6rem); margin-bottom: 1rem; }
 .page-hero p { color: var(--muted); font-size: 1.15rem; max-width: 620px; }
-.page-hero p.rera-badge { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: 1rem; padding: .45rem .9rem; border: 1px solid var(--line); border-radius: 100px; background: rgba(255,255,255,.7); font-size: .9rem; color: var(--ink-soft); max-width: none; }
+.rera-badge, .page-hero p.rera-badge { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: 1rem; padding: .45rem .9rem; border: 1px solid var(--line); border-radius: 100px; background: rgba(255,255,255,.7); font-size: .9rem; color: var(--ink-soft); max-width: none; }
 .rera-badge strong { color: var(--forest); }
 .rera-badge svg { color: var(--gold); }
 .rera-badge__sep { opacity: .5; }
+.section-head .rera-badge { margin-top: 1.25rem; }
+.hero__rera { margin-top: 1.5rem; }
 .rera-badge a { color: var(--ink-soft); text-decoration: underline; text-underline-offset: 2px; }
 .project-disclaimer { display: flex; gap: .75rem; align-items: flex-start; max-width: 980px; margin: clamp(1.5rem,4vw,2.5rem) auto 0; padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); color: var(--muted); font-size: .85rem; line-height: 1.65; }
 .project-disclaimer svg { flex: none; margin-top: .15rem; color: var(--gold); }
