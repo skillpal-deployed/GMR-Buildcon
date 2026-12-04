@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Icon from "@/components/Icon";
-import ContactForm from "@/components/ContactForm";
 import { site } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Schedule a tour, request a brochure, or ask us anything about Redwood Utopia.",
+  description: "Call GMR Buildcon on +91 9660637969 to enquire about Redwood Utopia, book a site visit or get the brochure.",
 };
 
 export default function ContactPage() {
@@ -78,7 +77,20 @@ export default function ContactPage() {
             </div>
 
             <div className="reveal" data-delay="1">
-              <ContactForm />
+              <div className="contact-form call-card">
+                <div className="call-card__icon" aria-hidden="true">
+                  <Icon name="phone" size={30} />
+                </div>
+                <span className="eyebrow">Enquire by phone</span>
+                <h3 className="h-md">Call us for an enquiry</h3>
+                <p>
+                  Prices, floor plans, availability or a site visit at Redwood Utopia — speak
+                  directly with our team.
+                </p>
+                <a className="btn btn--gold call-card__btn" href={`tel:${site.phoneLink}`}>
+                  <Icon name="phone" size={18} /> Call {site.phone}
+                </a>
+              </div>
             </div>
           </div>
         </div>
