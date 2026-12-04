@@ -1068,3 +1068,51 @@ strong { color: var(--ink); font-weight: 600; }
   .project-section__head { flex-wrap: wrap; }
   .project-section__head .rule { display: none; }
 }
+
+/* =========================================================
+   Sticky call bar (every public page)
+   ========================================================= */
+:root { --callbar-h: 64px; }
+body:has(.call-bar) { padding-bottom: var(--callbar-h); }
+.call-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+  background: var(--forest);
+  color: #fff;
+  box-shadow: 0 -10px 30px -12px rgba(0,0,0,.35);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.call-bar__inner {
+  min-height: var(--callbar-h);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+.call-bar__text { display: flex; align-items: center; gap: .6rem; margin: 0; font-size: .98rem; color: rgba(255,255,255,.85); }
+.call-bar__text strong { color: #fff; font-family: var(--font-display); font-weight: 700; }
+.call-bar__pulse {
+  width: 10px; height: 10px; border-radius: 50%; background: var(--gold); flex: none;
+  box-shadow: 0 0 0 0 rgba(194,160,90,.7);
+  animation: callbar-pulse 2s infinite;
+}
+@keyframes callbar-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(194,160,90,.7); }
+  70% { box-shadow: 0 0 0 10px rgba(194,160,90,0); }
+  100% { box-shadow: 0 0 0 0 rgba(194,160,90,0); }
+}
+.call-bar__btn {
+  display: inline-flex; align-items: center; gap: .55rem;
+  padding: .7rem 1.4rem; border-radius: 100px;
+  background: var(--gold); color: #2c230d;
+  font-family: var(--font-display); font-weight: 700; font-size: 1rem;
+  text-decoration: none; white-space: nowrap;
+  transition: transform .2s, filter .2s;
+}
+.call-bar__btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+@media (prefers-reduced-motion: reduce) { .call-bar__pulse { animation: none; } }
+@media (max-width: 760px) {
+  :root { --callbar-h: 72px; }
+  .call-bar__text { display: none; }
+  .call-bar__inner { justify-content: center; padding-block: .55rem; }
+  .call-bar__btn { width: 100%; justify-content: center; padding: .8rem 1rem; }
+}
+@media (max-width: 340px) {
+  .call-bar__label { display: none; }
+}
