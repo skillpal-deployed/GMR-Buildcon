@@ -1731,3 +1731,9 @@ strong { color: var(--ink); font-weight: 600; }
   .inclusion-list.reveal li { opacity: 1; translate: none; transition: none; }
   .past-card__media .framed img, .past-card__thumbs img { transition: none; }
 }
+
+/* Location cards: fewer than four places centre in a narrower row */
+.loc-grid.loc-grid--3 { grid-template-columns: repeat(3, 1fr); max-width: 900px; margin-inline: auto; }
+.loc-grid.loc-grid--2 { grid-template-columns: repeat(2, 1fr); max-width: 600px; margin-inline: auto; }
+.loc-grid.loc-grid--1 { grid-template-columns: 1fr; max-width: 300px; margin-inline: auto; }
+@media (max-width: 560px) { .loc-grid.loc-grid--3, .loc-grid.loc-grid--2 { grid-template-columns: 1fr; } }

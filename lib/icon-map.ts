@@ -15,7 +15,8 @@ const AMENITY_MAP: [string, string][] = [
   ["toilet", "drop"], ["bath", "drop"], ["sanitar", "drop"], ["wood", "home"],
   ["window", "home"], ["door", "home"], ["lift", "building"], ["elevator", "building"],
   ["parking", "car"], ["gym", "run"], ["fitness", "run"], ["game", "play"],
-  ["guard", "shield"],
+  ["guard", "shield"], ["living", "home"], ["bed", "home"], ["kitchen", "flame"],
+  ["balcon", "leaf"],
 ];
 
 const PLACE_MAP: [string, string][] = [

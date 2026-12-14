@@ -318,7 +318,7 @@ export default async function ProjectPage({ params }: Params) {
             </div>
 
             {places.length > 0 && (
-              <div className="grid loc-grid">
+              <div className={`grid loc-grid${places.length < 4 ? ` loc-grid--${places.length}` : ""}`}>
                 {places.map((p, i) => (
                   <div className="loc-card reveal" data-delay={Math.min(i + 1, 4)} key={i}>
                     <div className="loc-card__icon">
