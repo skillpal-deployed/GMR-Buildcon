@@ -42,6 +42,8 @@ model Project {
   amInfra           Json? // [{ title, description }]
   amLifestyle       Json? // [{ title, description }]
   places            Json? // [{ place, distance }]
+  specifications    Json? // [{ title, description }] — description holds one item per line
+  inclusions        Json? // string[] — e.g. furnishing included with each home
   heroImage         String?
   floorplanImage    String?
   gallery           Json? // string[]

@@ -203,6 +203,8 @@ function toProjectData(d: ProjectInput, slug: string) {
     amInfra: d.amInfra,
     amLifestyle: d.amLifestyle,
     places: d.places,
+    specifications: d.specifications,
+    inclusions: d.inclusions,
     heroImage: d.heroImage || null,
     floorplanImage: d.floorplanImage || null,
     gallery: d.gallery,

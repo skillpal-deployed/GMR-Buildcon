@@ -7,6 +7,7 @@ import ProjectDisclaimer from "@/components/ProjectDisclaimer";
 import InstagramFeed from "@/components/InstagramFeed";
 import YouTubeShorts from "@/components/YouTubeShorts";
 import HeroMotion from "@/components/HeroMotion";
+import PastProjects from "@/components/PastProjects";
 import { site, PRIMARY_PROJECT_SLUG } from "@/lib/config";
 import { getPrimaryProjectUrl, getRecentPosts, getProjectBySlug } from "@/lib/data";
 
@@ -410,6 +411,9 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ============ PAST PROJECTS ============ */}
+      <PastProjects />
 
       {/* ============ INSTAGRAM ============ */}
       <Suspense fallback={null}>

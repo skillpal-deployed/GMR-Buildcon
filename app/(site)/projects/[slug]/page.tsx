@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -6,8 +7,14 @@ import ReraBadge from "@/components/ReraBadge";
 import ProjectDisclaimer from "@/components/ProjectDisclaimer";
 import AmenityGroup from "@/components/AmenityGroup";
 import { site } from "@/lib/config";
-import { getProjectBySlug, asListItems, asStrings, asPlaces } from "@/lib/data";
-import { guessPlaceIcon } from "@/lib/icon-map";
+import {
+  getProjectBySlug,
+  getPrimaryProjectUrl,
+  asListItems,
+  asStrings,
+  asPlaces,
+} from "@/lib/data";
+import { guessIcon, guessPlaceIcon } from "@/lib/icon-map";
 import { renderContentHtml } from "@/lib/format";
 import { hasImage } from "@/lib/images";
 
@@ -40,6 +47,19 @@ export default async function ProjectPage({ params }: Params) {
   const amCommunity = asListItems(project.amCommunity);
   const amInfra = asListItems(project.amInfra);
   const amLifestyle = asListItems(project.amLifestyle);
+  // Each specification group keeps its items one per line in `description`.
+  const specSheet = asListItems(project.specifications)
+    .map((g) => ({
+      title: g.title,
+      items: g.description
+        .split(/\n+/)
+        .map((s) => s.replace(/^[\s•\-–]+/, "").trim())
+        .filter(Boolean),
+    }))
+    .filter((g) => g.title || g.items.length > 0);
+  const inclusions = asStrings(project.inclusions);
+  const isCompleted = project.status === "COMPLETED";
+  const currentUrl = isCompleted ? await getPrimaryProjectUrl() : null;
 
   const hasAmenities = amCommunity.length > 0 || amInfra.length > 0 || amLifestyle.length > 0;
   const hasLocation = places.length > 0 || !!project.transit || !!project.map;
@@ -49,8 +69,10 @@ export default async function ProjectPage({ params }: Params) {
       [project.config, "home", "Configuration"],
       [project.ptype, "layers", "Project Type"],
       [project.parking, "car", "Parking Slots"],
+      [isCompleted ? "Delivered" : null, "check", "Status"],
     ] as [string | null, string, string][]
   ).filter(([v]) => !!v);
+  const specCols = Math.min(specs.length, 4);
 
   return (
     <article>
@@ -62,6 +84,11 @@ export default async function ProjectPage({ params }: Params) {
               <Link href="/">Home</Link> / <Link href="/projects">Projects</Link> /{" "}
               <span>{project.title}</span>
             </nav>
+            {isCompleted ? (
+              <span className="status-pill status-pill--completed page-hero__status">
+                Completed project
+              </span>
+            ) : null}
             <h1>{project.title}</h1>
             {project.tagline ? <p>{project.tagline}</p> : null}
             {project.rera ? <ReraBadge rera={project.rera} /> : null}
@@ -116,7 +143,7 @@ export default async function ProjectPage({ params }: Params) {
               <span className="eyebrow">At a Glance</span>
               <h2 className="h-lg">Project specifications</h2>
             </div>
-            <div className="grid spec-grid">
+            <div className={`grid spec-grid${specCols < 4 ? ` spec-grid--${specCols}` : ""}`}>
               {specs.map(([val, icon, key], i) => (
                 <div className="spec-item reveal" data-delay={i + 1} key={key}>
                   <div className="icon">
@@ -202,6 +229,59 @@ export default async function ProjectPage({ params }: Params) {
                 )}
               </div>
             </div>
+          </div>
+        </section>
+      )}
+
+      {/* Specifications */}
+      {specSheet.length > 0 && (
+        <section className="section" id="specifications">
+          <div className="container">
+            <div className="section-head center reveal">
+              <span className="eyebrow">Specifications</span>
+              <h2 className="h-lg">Built right, finished well</h2>
+              <p className="lead">The materials and fittings that go into every home.</p>
+            </div>
+            <div className="grid spec-sheet">
+              {specSheet.map((group, i) => (
+                <div className="spec-card reveal" data-delay={Math.min(i + 1, 3)} key={i}>
+                  <div className="spec-card__head">
+                    <span className="spec-card__icon">
+                      <Icon name={guessIcon(group.title, "check")} size={22} />
+                    </span>
+                    <h3>{group.title}</h3>
+                  </div>
+                  {group.items.length > 0 ? (
+                    <ul className="spec-card__list">
+                      {group.items.map((item, j) => (
+                        <li key={j}>{item}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Inclusions */}
+      {inclusions.length > 0 && (
+        <section className="section section--cream" id="inclusions">
+          <div className="container">
+            <div className="section-head center reveal">
+              <span className="eyebrow">Inclusions</span>
+              <h2 className="h-lg">What comes with every home</h2>
+              <p className="lead">Furnishing and fittings included with each home.</p>
+            </div>
+            <ul className="inclusion-list reveal">
+              {inclusions.map((item, i) => (
+                <li key={i} style={{ "--i": Math.min(i, 14) } as CSSProperties}>
+                  <Icon name="check" size={15} />
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       )}
@@ -325,18 +405,36 @@ export default async function ProjectPage({ params }: Params) {
               // eslint-disable-next-line @next/next/no-img-element
               <img className="cta-banner__bg" src={hero as string} alt="" aria-hidden="true" loading="lazy" />
             ) : null}
-            <h2>Book your visit to {project.title}</h2>
-            <p>See the homes, the amenities, and the neighbourhood for yourself.</p>
-            <div className="cta-banner__actions">
-              <Link className="btn btn--gold" href="/contact">
-                Schedule a Tour <Icon name="arrow" size={16} />
-              </Link>
-              {hasAmenities ? (
-                <a className="btn btn--ghost-light" href="#amenities">
-                  View Amenities
-                </a>
-              ) : null}
-            </div>
+            {isCompleted ? (
+              <>
+                <span className="eyebrow">Completed project</span>
+                <h2>Looking for a home like {project.title}?</h2>
+                <p>See what&apos;s selling now, or talk to our team about upcoming homes.</p>
+                <div className="cta-banner__actions">
+                  <Link className="btn btn--gold" href={currentUrl || "/projects"}>
+                    See our current project <Icon name="arrow" size={16} />
+                  </Link>
+                  <Link className="btn btn--ghost-light" href="/contact">
+                    Talk to our team
+                  </Link>
+                </div>
+              </>
+            ) : (
+              <>
+                <h2>Book your visit to {project.title}</h2>
+                <p>See the homes, the amenities, and the neighbourhood for yourself.</p>
+                <div className="cta-banner__actions">
+                  <Link className="btn btn--gold" href="/contact">
+                    Schedule a Tour <Icon name="arrow" size={16} />
+                  </Link>
+                  {hasAmenities ? (
+                    <a className="btn btn--ghost-light" href="#amenities">
+                      View Amenities
+                    </a>
+                  ) : null}
+                </div>
+              </>
+            )}
           </div>
 
           <ProjectDisclaimer rera={project.rera} />

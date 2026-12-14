@@ -38,7 +38,7 @@ export default async function ProjectsPage() {
         <div className="container">
           {withProjects.length > 0 ? (
             withProjects.map((group) => (
-              <div className="project-section" key={group.slug}>
+              <div className="project-section" id={group.slug} key={group.slug}>
                 <div className="project-section__head reveal">
                   <h2 className="h-lg">{group.label}</h2>
                   <span className="count">{group.tag}</span>

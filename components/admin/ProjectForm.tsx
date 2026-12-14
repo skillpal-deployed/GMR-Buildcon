@@ -33,6 +33,8 @@ export type ProjectFormValues = {
   amInfra: { title: string; description: string }[];
   amLifestyle: { title: string; description: string }[];
   places: { place: string; distance: string }[];
+  specifications: { title: string; description: string }[];
+  inclusions: string[];
   gallery: string[];
   isSample: boolean;
   menuOrder: number;
@@ -64,6 +66,8 @@ const EMPTY: ProjectFormValues = {
   amInfra: [],
   amLifestyle: [],
   places: [],
+  specifications: [],
+  inclusions: [],
   gallery: [],
   isSample: false,
   menuOrder: 0,
@@ -264,6 +268,28 @@ export default function ProjectForm({
         ]}
         value={v.amLifestyle}
         onChange={(val) => set("amLifestyle", val as ProjectFormValues["amLifestyle"])}
+      />
+
+      <div className="a-section-title">Specifications</div>
+      <ObjectListEditor
+        label="Specification groups"
+        hint="A heading (e.g. Flooring) and its items — one item per line"
+        fields={[
+          { key: "title", placeholder: "Flooring" },
+          { key: "description", placeholder: "Double vitrified tiles\nGranite kitchen counter", textarea: true },
+        ]}
+        value={v.specifications}
+        onChange={(val) => set("specifications", val as ProjectFormValues["specifications"])}
+        addLabel="Add specification group"
+      />
+
+      <div className="a-section-title">Inclusions</div>
+      <StringListEditor
+        label="Included with every home"
+        value={v.inclusions}
+        onChange={(val) => set("inclusions", val)}
+        placeholder="Modular kitchen chimney"
+        addLabel="Add inclusion"
       />
 
       <div className="a-section-title">Location — nearby places</div>

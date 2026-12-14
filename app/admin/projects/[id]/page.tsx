@@ -38,6 +38,8 @@ export default async function EditProjectPage({ params }: { params: Promise<{ id
     amInfra: asListItems(project.amInfra),
     amLifestyle: asListItems(project.amLifestyle),
     places: asPlaces(project.places),
+    specifications: asListItems(project.specifications),
+    inclusions: asStrings(project.inclusions),
     gallery: asStrings(project.gallery),
     isSample: project.isSample,
     menuOrder: project.menuOrder,

@@ -2,6 +2,7 @@
 // Ported from gmr_guess_icon() / gmr_guess_place_icon().
 
 const AMENITY_MAP: [string, string][] = [
+  ["visitor", "shield"], // before "track", so "Visitor Tracking" is not a running icon
   ["water", "drop"], ["rain", "leaf"], ["fire", "flame"], ["storm", "waves"],
   ["drain", "waves"], ["infrastruct", "road"], ["internal", "road"], ["road", "road"],
   ["access", "road"], ["power", "bolt"], ["electric", "bolt"], ["backup", "bolt"],
@@ -10,6 +11,11 @@ const AMENITY_MAP: [string, string][] = [
   ["jog", "run"], ["walk", "run"], ["track", "run"], ["security", "cctv"],
   ["surveillanc", "cctv"], ["cctv", "cctv"], ["camera", "cctv"], ["party", "star"],
   ["event", "star"], ["serene", "leaf"], ["setting", "leaf"],
+  ["structur", "shield"], ["earthquake", "shield"], ["floor", "layers"], ["tile", "layers"],
+  ["toilet", "drop"], ["bath", "drop"], ["sanitar", "drop"], ["wood", "home"],
+  ["window", "home"], ["door", "home"], ["lift", "building"], ["elevator", "building"],
+  ["parking", "car"], ["gym", "run"], ["fitness", "run"], ["game", "play"],
+  ["guard", "shield"],
 ];
 
 const PLACE_MAP: [string, string][] = [

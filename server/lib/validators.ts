@@ -44,6 +44,8 @@ export const projectSchema = z.object({
   amInfra: z.array(listItem).optional().default([]),
   amLifestyle: z.array(listItem).optional().default([]),
   places: z.array(place).optional().default([]),
+  specifications: z.array(listItem).optional().default([]),
+  inclusions: z.array(z.string()).optional().default([]),
   heroImage: z.string().optional().default(""),
   floorplanImage: z.string().optional().default(""),
   gallery: z.array(z.string()).optional().default([]),

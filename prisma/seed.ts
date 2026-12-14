@@ -1,6 +1,7 @@
 import "../server/env";
 import { PrismaClient, ProjectStatus, Prisma } from "@prisma/client";
 import { hashPassword } from "../server/lib/auth";
+import { REDWOOD_AVALON } from "./data/redwood-avalon";
 
 const prisma = new PrismaClient();
 
@@ -233,6 +234,7 @@ async function main() {
   const projectCount = await prisma.project.count();
   if (projectCount === 0) {
     await seedRedwood();
+    await ensureProject("redwood-avalon", REDWOOD_AVALON);
     await seedSamples();
   } else {
     console.log(`• ${projectCount} projects already present — skipping project seed`);
